@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+
+{% block main %}
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-info">
+        {% if '/update/' in request.path %}
+            Update
+        {% else %}
+            Save
+        {% endif %}
+    </button>
+</form>
+{% endblock main %}
